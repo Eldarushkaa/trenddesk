@@ -1,0 +1,32 @@
+[Unit]
+Description=TrendDesk strategy and account dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=trenddesk
+Group=trenddesk
+WorkingDirectory=/opt/trenddesk/current
+EnvironmentFile=/opt/trenddesk/shared/.env
+ExecStart=/opt/trenddesk/venv/bin/uvicorn trenddesk.app:create_app --factory --host 127.0.0.1 --port 18084 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-access-log
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/trenddesk/shared/state
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=700M
+CPUQuota=100%
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+{$TREND_HOST} {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:18084
+    header Strict-Transport-Security "max-age=31536000"
+}
